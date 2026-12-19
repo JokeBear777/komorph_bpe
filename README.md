@@ -20,7 +20,7 @@ Use a CUDA-enabled PyTorch environment for pre-training and fine-tuning. The pap
 
 | Strategy | Boundaries preserved before BPE training |
 | --- | --- |
-| B0 | Original whitespace only; no morphological analysis |
+| B0 | Original whitespace only |
 | B1 | B0 + boundaries associated with Korean particles (*josa*) and endings (*eomi*) |
 | B2 | B1 + affix boundaries |
 | B3 | All boundaries identified by MeCab-ko, including lexical morpheme boundaries |
@@ -79,8 +79,13 @@ The table below summarizes the five-task mean and fertility reported in Tables 3
 
 Adding particle and ending boundaries yielded the largest increase in fertility at both vocabulary sizes and the largest mean score gain at 32K. At 64K, the largest mean score gain came from moving from B2 to B3.
 
-- **[Figure 1: Frequency of newly preserved boundaries](https://koreascience.kr/article/CFKO202630150430755.pdf#page=4).** `experiment/measure_boundary_frequency.py` computes counts per 100 original *eojeol* for the held-out corpus and downstream data.
-- **[Figure 2: POS distribution of tokens added at 64K](https://koreascience.kr/article/CFKO202630150430755.pdf#page=5).** `experiment/analyze_vocab_composition.py --write-token-details` exports the 64K-minus-32K vocabulary differences. Figure 2 uses tokens added under B3.
+**[Figure 1: Frequency of newly preserved boundaries](https://koreascience.kr/article/CFKO202630150430755.pdf#page=4).** `experiment/measure_boundary_frequency.py` computes counts per 100 original *eojeol* for the held-out corpus and downstream data.
+
+![Figure 1: Frequency of newly preserved morpheme boundaries per 100 original eojeol](figures/figure-1-boundary-frequency.jpg)
+
+**[Figure 2: POS distribution of tokens added at 64K](https://koreascience.kr/article/CFKO202630150430755.pdf#page=5).** `experiment/analyze_vocab_composition.py --write-token-details` exports the 64K-minus-32K vocabulary differences. Figure 2 uses tokens added under B3.
+
+![Figure 2: POS distribution of tokens added when increasing the B3 vocabulary from 32K to 64K](figures/figure-2-added-vocabulary-pos.jpg)
 
 ## Citation
 
