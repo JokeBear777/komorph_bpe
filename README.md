@@ -2,7 +2,7 @@
 
 **Sang-Min Kim, Ye-Ram Lee, and Young-Je Lee** · HCLT 2026
 
-[Paper: 형태소 범주 정보에 따른 한국어 서브워드 토큰화 분석](https://koreascience.kr/article/CFKO202630150430755.view)
+[https://koreascience.kr/article/CFKO202630150430755.view](https://koreascience.kr/article/CFKO202630150430755.view)
 
 This repository contains the experiment code for our study of morpheme types in Korean subword tokenization. We compare four BPE tokenization strategies that preserve different sets of morpheme boundaries, using vocabularies of 32K and 64K. We evaluate each strategy on five Korean NLP tasks and measure fertility, the number of subword tokens per original *eojeol*.
 
