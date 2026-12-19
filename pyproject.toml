@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kotopa"
+version = "0.1.0"
+description = "Korean tokenizer morphology, performance, and latency experiments"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "pyyaml>=6.0",
+  "tqdm>=4.66",
+  "tokenizers>=0.15",
+  "transformers>=4.57,<5",
+  "datasets>=2.18",
+  "evaluate>=0.4",
+  "seqeval>=1.2.2",
+  "scikit-learn>=1.3",
+  "matplotlib>=3.7",
+  "typer>=0.9",
+  "accelerate>=0.26"
+]
+
+[project.optional-dependencies]
+morph = ["konlpy>=0.6.0", "python-mecab-ko>=1.3.7"]
+dev = ["pytest>=7.4", "ruff>=0.4"]
+
+[project.scripts]
+kotopa = "kotopa.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["kotopa*"]
+
+[tool.ruff]
+line-length = 100

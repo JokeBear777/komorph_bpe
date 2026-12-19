@@ -1,0 +1,27 @@
+# Hugging Face source for MLM/tokenizer training corpus preparation.
+
+dataset: HAERAE-HUB/KOREAN-WEBTEXT
+dataset_config:
+revision: 2ad96e4983923d91350ab2214e059bd57219eddd
+split: train
+text_col: text
+train_out: data/processed/corpus.min_sanitized.txt
+valid_out: data/processed/valid.min_sanitized.txt
+report_out: data/processed/corpus_min_sanitation_report.json
+# Held out from tokenizer and MLM training for intrinsic evaluation.
+valid_ratio: 0.01
+seed: 42
+streaming: false
+shuffle: true
+shuffle_buffer_size: 10000
+max_records:
+deduplicate: false
+tokenizer_subsets:
+  # These are tokenizer-training samples from the remaining train split, not
+  # intrinsic holdouts. The main experiment uses the deterministic 10% sample.
+  enabled: true
+  out_dir: data/processed/tokenizer_subsets
+  ratios: [0.05, 0.10, 0.20]
+  source_col: source
+  token_count_col: token_count
+  token_count_buckets: [64, 128, 256, 512, 1024]

@@ -1,0 +1,50 @@
+# Main experiment: B0-B3 x {32K, 64K} = 8 design points.
+
+seeds:
+  mlm: 42
+  downstream: [0, 7, 17, 42, 119]
+
+special_tokens: ["[PAD]", "[UNK]", "[CLS]", "[SEP]", "[MASK]"]
+normalization:
+  lowercase: false
+  strip_accents: false
+  unicode_normalizer:
+morph:
+  analyzer: mecab
+tokenizer_training:
+  # Results stay deterministic because completed chunks are written in input order.
+  # Fixed worker/chunk settings for pretokenization throughput.
+  pretokenize_num_proc: 6
+  pretokenize_chunk_lines: 1024
+  pretokenize_progress_seconds: 30
+boundary_policies:
+  b0:
+    policy_id: B0
+    protected_categories: []
+    failure_action: keep_whole
+  b1:
+    policy_id: B1
+    protected_categories: [JE]
+    failure_action: keep_whole
+  b2:
+    policy_id: B2
+    protected_categories: [JE, X]
+    failure_action: keep_whole
+  b3:
+    policy_id: B3
+    protected_categories: [JE, X, OTHER]
+    failure_action: keep_whole
+design_points:
+  - policy: b0
+    vocab_sizes: [32000, 64000]
+  - policy: b1
+    vocab_sizes: [32000, 64000]
+  - policy: b2
+    vocab_sizes: [32000, 64000]
+  - policy: b3
+    vocab_sizes: [32000, 64000]
+
+intrinsic:
+  # Fertility is final content-token count per eojeol in the original raw text.
+  # Runtime morphology may add split points, but never changes the denominator.
+  efficiency_batch_size: 8192

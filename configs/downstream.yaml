@@ -1,0 +1,119 @@
+# Main downstream benchmark subset for the tokenizer study.
+# Fine-tuning recipe from Park et al. (AACL 2020):
+# https://aclanthology.org/2020.aacl-main.17.pdf
+
+common:
+  max_length: 128
+  batch_size: 64
+  warmup_ratio: 0.1
+  weight_decay: 0.0
+  lr_scheduler_type: linear
+  bf16: false
+
+tasks:
+  - name: kor_nli
+    kind: classification
+    epochs: 3.0
+    learning_rate: 1.0e-4
+    dataset: parquet
+    data_files:
+      train: https://huggingface.co/datasets/kakaobrain/kor_nli/resolve/3e0e4626f66911b344c490c26e3cc07e6c3bb0f9/multi_nli/train-00000-of-00001.parquet
+      validation: https://huggingface.co/datasets/kakaobrain/kor_nli/resolve/3e0e4626f66911b344c490c26e3cc07e6c3bb0f9/xnli/validation-00000-of-00001.parquet
+      test: https://huggingface.co/datasets/kakaobrain/kor_nli/resolve/3e0e4626f66911b344c490c26e3cc07e6c3bb0f9/xnli/test-00000-of-00001.parquet
+    text_col: premise
+    text_pair_col: hypothesis
+    label_col: label
+    metric: accuracy
+    primary_metric: accuracy
+    split_train: train
+    split_validation: validation
+    split_eval: test
+
+  - name: nsmc
+    kind: classification
+    epochs: 3.0
+    learning_rate: 5.0e-5
+    dataset: parquet
+    data_files:
+      train: https://huggingface.co/datasets/e9t/nsmc/resolve/12704d483e37eddb6dc1f01fd28d9a2e3c614800/default/nsmc-train.parquet
+      test: https://huggingface.co/datasets/e9t/nsmc/resolve/12704d483e37eddb6dc1f01fd28d9a2e3c614800/default/nsmc-test.parquet
+    text_col: document
+    label_col: label
+    metric: accuracy
+    primary_metric: accuracy
+    split_train: train
+    split_validation: validation
+    validation_split_ratio: 0.1
+    validation_split_seed: 42
+    split_eval: test
+
+  - name: pawsx_ko
+    kind: classification
+    epochs: 10.0
+    batch_size: 64
+    learning_rate: 1.0e-4
+    dataset: google-research-datasets/paws-x
+    dataset_config: ko
+    revision: 4cd8187c404bda33cb1f62b49b001115862acf37
+    text_col: sentence1
+    text_pair_col: sentence2
+    label_col: label
+    metric: accuracy
+    primary_metric: accuracy
+    split_train: train
+    split_validation: validation
+    split_eval: test
+
+  - name: naver_ner
+    kind: token_classification
+    epochs: 15.0
+    batch_size: 32
+    learning_rate: 3.0e-5
+    warmup_ratio: 0.0
+    max_length: 128
+    dataset: csv
+    data_files:
+      train: https://raw.githubusercontent.com/Splo2t/KRongBERT/77a5fa09d25133b828b808eaebe88f0c69357d9a/finetune/data/naver-ner/train.tsv
+      test: https://raw.githubusercontent.com/Splo2t/KRongBERT/77a5fa09d25133b828b808eaebe88f0c69357d9a/finetune/data/naver-ner/test.tsv
+    dataset_kwargs:
+      delimiter: "\t"
+      column_names: [tokens, ner_tags]
+      quoting: 3  # csv.QUOTE_NONE: sentence quotes are literal text
+      keep_default_na: false
+    tokens_col: tokens
+    label_col: ner_tags
+    metric: seqeval
+    primary_metric: overall_f1
+    split_train: train
+    split_validation: validation
+    validation_split_ratio: 0.1
+    validation_split_seed: 42
+    split_eval: test
+
+  - name: klue_sts
+    kind: sts_regression
+    # KLUE STS baseline-style recipe: 4 epochs, 32 examples, 5e-5 LR.
+    epochs: 4.0
+    batch_size: 32
+    learning_rate: 5.0e-5
+    max_length: 128
+    warmup_ratio: 0.1
+    weight_decay: 0.0
+    dataset: klue/klue
+    dataset_config: sts
+    sentence1_col: sentence1
+    sentence2_col: sentence2
+    label_col: labels
+    # Match the official KLUE STS baseline, which trains on the original
+    # continuous score rather than the one-decimal rounded label.
+    label_key: real-label
+    binary_threshold: 3.0
+    primary_metric: pearsonr
+    split_train: train
+    # Select checkpoints on a fixed 10% holdout from official KLUE-STS train.
+    # Use the public KLUE validation split as the final reported split because
+    # the official test labels are hidden.
+    split_validation: internal_validation
+    validation_split_ratio: 0.1
+    validation_split_seed: 42
+    split_eval: validation
