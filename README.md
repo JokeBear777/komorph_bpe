@@ -1,6 +1,6 @@
 # An Empirical Study of Morpheme Types in Korean Subword Tokenization
 
-**Sang-Min Kim, Ye-Ram Lee, and Young-Je Lee** · HCLT 2026
+**Sang-Min Kim, Ye-Ram Lee, and Young-Je Lee ** · HCLT 2026
 
 [https://koreascience.kr/article/CFKO202630150430755.view](https://koreascience.kr/article/CFKO202630150430755.view)
 
